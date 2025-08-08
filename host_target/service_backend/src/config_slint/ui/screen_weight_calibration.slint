@@ -1,0 +1,232 @@
+import { StandardTableView, Button, ScrollView, LineEdit } from "std-widgets.slint";
+
+import { Header } from "./components.slint";
+
+global TableSize {
+    out property <length> row_height: 40px;
+    out property <length> col0_width: 70px;
+    out property <length> col1_width: 200px;
+    out property <length> col2_width: 160px;
+    out property <length> col3_width: 200px;
+    out property <length> col4_width: 200px;
+}
+
+component HeaderInTable {
+    HorizontalLayout {
+        Text {
+            height: TableSize.row_height;
+            width: TableSize.col0_width;
+            vertical-alignment: center;
+            horizontal-alignment: center;
+            text: "Канал";
+        }
+
+        Text {
+            height: TableSize.row_height;
+            width: TableSize.col1_width;
+            vertical-alignment: center;
+            horizontal-alignment: center;
+            text: "АЦП";
+        }
+
+        Text {
+            height: TableSize.row_height;
+            width: TableSize.col2_width;
+            vertical-alignment: center;
+            horizontal-alignment: center;
+            text: "Калибровать";
+        }
+
+        Text {
+            height: TableSize.row_height;
+            width: TableSize.col3_width;
+            vertical-alignment: center;
+            horizontal-alignment: center;
+            text: "Коэффициент";
+        }
+
+        Text {
+            height: TableSize.row_height;
+            width: TableSize.col4_width;
+            vertical-alignment: center;
+            horizontal-alignment: center;
+            text: "Масса, г";
+        }
+    }
+}
+
+component RowInTable {
+    in property <int> ch_number;
+    in property <float> adc_value;
+    in property <float> coef;
+    in property <float> weight;
+
+    callback ch_calibrate();
+
+    HorizontalLayout {
+        Text {
+            height: TableSize.row_height;
+            width: TableSize.col0_width;
+            vertical-alignment: center;
+            horizontal-alignment: center;
+            text: ch_number;
+        }
+
+        Text {
+            height: TableSize.row_height;
+            width: TableSize.col1_width;
+            vertical-alignment: center;
+            horizontal-alignment: center;
+            text: adc_value.to-fixed(7);
+        }
+
+        Button {
+            height: TableSize.row_height;
+            width: TableSize.col2_width;
+            text: "К";
+            clicked => {
+                ch_calibrate()
+            }
+        }
+
+        Text {
+            height: TableSize.row_height;
+            width: TableSize.col3_width;
+            vertical-alignment: center;
+            horizontal-alignment: center;
+            text: coef.to-fixed(0);
+        }
+
+        Text {
+            height: TableSize.row_height;
+            width: TableSize.col4_width;
+            vertical-alignment: center;
+            horizontal-alignment: center;
+            text: weight.to-fixed(1);
+        }
+    }
+}
+
+export component ScreenWeightCalibration {
+    in property <float> ch0_adc;
+    in property <float> ch1_adc;
+    in property <float> ch2_adc;
+    in property <float> ch3_adc;
+    in property <float> ch0_coef;
+    in property <float> ch1_coef;
+    in property <float> ch2_coef;
+    in property <float> ch3_coef;
+    in property <float> ch0_weight;
+    in property <float> ch1_weight;
+    in property <float> ch2_weight;
+    in property <float> ch3_weight;
+
+    in property <float> weight_for_calc_coef;
+
+    callback zeroing();
+    callback weight_for_calibration(string);
+    callback ch0_calibrate();
+    callback ch1_calibrate();
+    callback ch2_calibrate();
+    callback ch3_calibrate();
+
+    VerticalLayout {
+        alignment: LayoutAlignment.start;
+        spacing: 20px;
+        padding: 20px;
+
+        Header {
+            text: "Калибровка веса";
+        }
+
+        ScrollView {
+
+            // viewport-width: col0_width + col1_width + col2_width + col3_width + col4_width;
+            height: 280px;
+
+            VerticalLayout {
+
+                spacing: 10px;
+
+                HeaderInTable { }
+
+                RowInTable {
+                    ch_number: 0;
+                    adc_value: ch0_adc;
+                    coef: ch0_coef;
+                    weight: ch0_weight;
+                    ch_calibrate => {
+                        ch0_calibrate()
+                    }
+                }
+
+                RowInTable {
+                    ch_number: 1;
+                    adc_value: ch1_adc;
+                    coef: ch1_coef;
+                    weight: ch1_weight;
+                    ch_calibrate => {
+                        ch1_calibrate()
+                    }
+                }
+
+                RowInTable {
+                    ch_number: 2;
+                    adc_value: ch2_adc;
+                    coef: ch2_coef;
+                    weight: ch2_weight;
+                    ch_calibrate => {
+                        ch2_calibrate()
+                    }
+                }
+
+                RowInTable {
+                    ch_number: 3;
+                    adc_value: ch3_adc;
+                    coef: ch3_coef;
+                    weight: ch3_weight;
+                    ch_calibrate => {
+                        ch3_calibrate()
+                    }
+                }
+            }
+        }
+
+        HorizontalLayout {
+            height: 40px;
+
+            Text {
+                vertical-alignment: center;
+                text: "Задать ноль датчиков (снять нагрузку): ";
+            }
+
+            Button {
+                width: 200px;
+                text: "Обнулить";
+                clicked => {
+                    zeroing();
+                }
+            }
+        }
+
+        HorizontalLayout {
+            height: 40px;
+            spacing: 10px;
+
+            Text {
+                vertical-alignment: TextVerticalAlignment.center;
+                text: "Калибровочный вес, [г]: ";
+            }
+
+            LineEdit {
+                width: 160px;
+
+                text: weight_for_calc_coef;
+                input-type: InputType.decimal;
+                accepted(text) => {
+                    weight_for_calibration(text)
+                }
+            }
+        }
+    }
+}

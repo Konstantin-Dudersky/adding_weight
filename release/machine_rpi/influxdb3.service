@@ -1,0 +1,10 @@
+[Unit]
+Description=Weight Scale Application (Influxdb database)
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/home/user/.influxdb/influxdb3 serve --node-id weight_scale --without-auth --object-store memory
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,212 @@
+import { VerticalBox, HorizontalBox, LineEdit, StandardTableView, Button } from "std-widgets.slint";
+
+import { TouchCalibration } from "./screen_touch_calibration.slint";
+import { IconButton } from "./icon_button.slint";
+import { Screens } from "./global.slint";
+import { Header } from "components.slint";
+import { ScreenHome } from "./screen_home.slint";
+import { ScreenMath } from "./screen_math.slint";
+import { ScreenWeightCalibration} from "./screen_weight_calibration.slint";
+
+export global SlintInput {
+    in property <float> ch0_adc: 0;
+    in property <float> ch1_adc: 0;
+    in property <float> ch2_adc: 0;
+    in property <float> ch3_adc: 0;
+    in property <float> ch0_coef: 0;
+    in property <float> ch1_coef: 0;
+    in property <float> ch2_coef: 0;
+    in property <float> ch3_coef: 0;
+    in property <float> ch0_weight: 0;
+    in property <float> ch1_weight: 0;
+    in property <float> ch2_weight: 0;
+    in property <float> ch3_weight: 0;
+
+    in property <float> weight_for_calc_coef;
+    in property <float> tare;
+    in property <float> weight_with_tare;
+    in property <float> weight_without_tare;
+
+    in property <float> length_torque;
+    in property <float> torque;
+
+    in property <string> weight_raw;
+    in property <string> weight_after_window;
+    in property <string> weight_after_moving_average;
+}
+
+export global SlintOutput {
+    pure callback zeroing();
+    pure callback weight_for_calibration(string);
+    pure callback ch0_calibrate();
+    pure callback ch1_calibrate();
+    pure callback ch2_calibrate();
+    pure callback ch3_calibrate();
+    pure callback set_tare();
+    pure callback reset_tare();
+    pure callback length_torque();
+    pure callback set_length_torque(float);
+}
+
+component ScreenArea {
+    in-out property <Screens> visible_screen;
+
+    ScreenHome {
+        x: parent.x;
+        y: parent.y;
+        width: parent.width;
+        height: parent.height;
+        visible: visible_screen == Screens.Home;
+
+        tare: SlintInput.tare;
+        weight_with_tare: SlintInput.weight_with_tare;
+        weight_without_tare: SlintInput.weight_without_tare;
+
+        length_torque: SlintInput.length_torque;
+        torque: SlintInput.torque;
+
+        set_tare => {
+            SlintOutput.set_tare();
+        }
+        reset_tare => {
+            SlintOutput.reset_tare();
+        }
+        set_length_torque(value) => {
+            SlintOutput.set_length_torque(value);
+        }
+    }
+
+    ScreenWeightCalibration {
+        x: parent.x;
+        y: parent.y;
+        width: parent.width;
+        height: parent.height;
+        visible: visible_screen == Screens.WeighCalibration;
+
+        ch0_adc: SlintInput.ch0_adc;
+        ch1_adc: SlintInput.ch1_adc;
+        ch2_adc: SlintInput.ch2_adc;
+        ch3_adc: SlintInput.ch3_adc;
+        ch0_coef: SlintInput.ch0_coef;
+        ch1_coef: SlintInput.ch1_coef;
+        ch2_coef: SlintInput.ch2_coef;
+        ch3_coef: SlintInput.ch3_coef;
+        ch0_weight: SlintInput.ch0_weight;
+        ch1_weight: SlintInput.ch1_weight;
+        ch2_weight: SlintInput.ch2_weight;
+        ch3_weight: SlintInput.ch3_weight;
+
+        weight_for_calc_coef: SlintInput.weight_for_calc_coef;
+
+        zeroing => {
+            SlintOutput.zeroing();
+        }
+        weight_for_calibration(text) => {
+            SlintOutput.weight_for_calibration(text)
+        }
+        ch0_calibrate => {
+            SlintOutput.ch0_calibrate()
+        }
+        ch1_calibrate => {
+            SlintOutput.ch1_calibrate()
+        }
+        ch2_calibrate => {
+            SlintOutput.ch2_calibrate()
+        }
+        ch3_calibrate => {
+            SlintOutput.ch3_calibrate()
+        }
+    }
+
+    ScreenMath {
+        x: parent.x;
+        y: parent.y;
+        width: parent.width;
+        height: parent.height;
+        visible: visible_screen == Screens.Math;
+
+        weight_raw: SlintInput.weight_raw;
+        weight_after_window: SlintInput.weight_after_window;
+        weight_after_moving_average: SlintInput.weight_after_moving_average;
+    }
+}
+
+export component MainWindow inherits Window {
+    width: 800px;
+    height: 480px;
+    title: "Весы";
+
+    default-font-size: 20px;
+
+    property <Screens> visible_screen;
+
+    HorizontalLayout {
+
+        visible: visible_screen != Screens.TouchCalibration;
+
+        ScreenArea {
+            visible_screen: visible_screen;
+            width: 718px;
+        }
+
+        Path {
+            width: 2px;
+            height: 480px;
+            stroke: Colors.gray;
+            stroke-width: 1px;
+            MoveTo {
+                x: 0;
+                y: 0;
+            }
+
+            LineTo {
+                x: 0;
+                y: 100;
+            }
+        }
+
+        VerticalLayout {
+            width: 80px;
+            z: 0.0;
+
+            spacing: 10px;
+            padding: 10px;
+
+            IconButton {
+                width: 60px;
+                height: 60px;
+                icon: @image-url("./icons/material-symbols:home-rounded.svg");
+                clicked => {
+                    visible_screen = Screens.Home;
+                }
+            }
+
+            IconButton {
+                width: 60px;
+                height: 60px;
+                icon: @image-url("./icons/material-symbols:weight-outline.svg");
+                clicked => {
+                    visible_screen = Screens.WeighCalibration;
+                }
+            }
+
+            IconButton {
+                width: 60px;
+                height: 60px;
+                icon: @image-url("./icons/material-symbols:calculate-rounded.svg");
+                clicked => {
+                    visible_screen = Screens.Math;
+                }
+            }
+
+            // IconButton {
+            //     width: 60px;
+            //     height: 60px;
+            //     icon: @image-url("./icons/material-symbols:settings-rounded.svg");
+            //     clicked => {
+            //         visible_screen = Screens.TouchCalibration;
+            //     }
+            // }
+        }
+    }
+}

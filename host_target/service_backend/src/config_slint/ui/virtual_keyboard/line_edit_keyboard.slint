@@ -1,0 +1,42 @@
+import { LineEdit } from "std-widgets.slint";
+
+import { VirtualKeyboard } from "./virtual_keyboard.slint";
+
+export component LineEditKeyboard {
+    in property <float> input_value;
+    in property <string> description;
+    in property <string> unit;
+    in property <int> precision: 1;
+
+    width: 200px;
+    height: 60px;
+
+    pure callback set_output_value(float);
+
+    virtual_keyboard := VirtualKeyboard {
+        input_value: input_value;
+        description: description;
+        unit: unit;
+        offset_x: root.absolute-position.x;
+        offset_y: root.absolute-position.y;
+        set_output_value(value) => {
+            set_output_value(value)
+        }
+    }
+
+    LineEdit {
+        text: input_value.to-fixed(precision) + " " + unit;
+        horizontal-alignment: TextHorizontalAlignment.center;
+        read-only: true;
+        height: root.height;
+        width: root.width;
+    }
+
+    TouchArea {
+        height: root.height;
+        width: root.width;
+        clicked => {
+            virtual_keyboard.show()
+        }
+    }
+}

@@ -1,0 +1,723 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 3,
+  "links": [],
+  "panels": [
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "PA9F31A8E1DD881EA"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineStyle": {
+              "fill": "solid"
+            },
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 22,
+        "w": 18,
+        "x": 0,
+        "y": 0
+      },
+      "id": 3,
+      "options": {
+        "legend": {
+          "calcs": ["min", "max", "variance", "stdDev", "range"],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.0.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "PA9F31A8E1DD881EA"
+          },
+          "editorMode": "builder",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT \"time\", value AS \"ch0\" FROM raw WHERE (entity = 'spi' AND $__timeFilter(\"time\") AND attr = 'ch0') ORDER BY \"time\" ",
+          "refId": "ch0",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [
+                  {
+                    "name": "\"time\"",
+                    "type": "functionParameter"
+                  }
+                ],
+                "type": "function"
+              },
+              {
+                "alias": "\"ch0\"",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": "functionParameter"
+                  }
+                ],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "orderBy": {
+              "property": {
+                "name": ["\"time\""],
+                "type": "string"
+              },
+              "type": "property"
+            },
+            "whereJsonTree": {
+              "children1": [
+                {
+                  "id": "a988a8b9-89ab-4cde-b012-319836457fda",
+                  "properties": {
+                    "field": "entity",
+                    "fieldSrc": "field",
+                    "operator": "equal",
+                    "value": ["spi"],
+                    "valueError": [null],
+                    "valueSrc": ["value"],
+                    "valueType": ["text"]
+                  },
+                  "type": "rule"
+                },
+                {
+                  "id": "bb98baba-4567-489a-bcde-f19836509c1b",
+                  "properties": {
+                    "field": "\"time\"",
+                    "fieldSrc": "field",
+                    "operator": "macros",
+                    "value": ["timeFilter"],
+                    "valueError": [null],
+                    "valueSrc": ["value"],
+                    "valueType": ["datetime"]
+                  },
+                  "type": "rule"
+                },
+                {
+                  "id": "8a889899-0123-4456-b89a-b1983680b905",
+                  "properties": {
+                    "field": "attr",
+                    "fieldSrc": "field",
+                    "operator": "equal",
+                    "value": ["ch0"],
+                    "valueError": [null],
+                    "valueSrc": ["value"],
+                    "valueType": ["text"]
+                  },
+                  "type": "rule"
+                }
+              ],
+              "id": "a99b9a89-0123-4456-b89a-b19836416458",
+              "type": "group"
+            },
+            "whereString": "(entity = 'spi' AND $__timeFilter(\"time\") AND attr = 'ch0')"
+          },
+          "table": "raw"
+        },
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "PA9F31A8E1DD881EA"
+          },
+          "editorMode": "builder",
+          "format": "time_series",
+          "hide": false,
+          "rawQuery": true,
+          "rawSql": "SELECT \"time\", value AS \"ch1\" FROM raw WHERE (entity = 'spi' AND $__timeFilter(\"time\") AND attr = 'ch1') ORDER BY \"time\" ",
+          "refId": "ch1",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [
+                  {
+                    "name": "\"time\"",
+                    "type": "functionParameter"
+                  }
+                ],
+                "type": "function"
+              },
+              {
+                "alias": "\"ch1\"",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": "functionParameter"
+                  }
+                ],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "orderBy": {
+              "property": {
+                "name": ["\"time\""],
+                "type": "string"
+              },
+              "type": "property"
+            },
+            "whereJsonTree": {
+              "children1": [
+                {
+                  "id": "a988a8b9-89ab-4cde-b012-319836457fda",
+                  "properties": {
+                    "field": "entity",
+                    "fieldSrc": "field",
+                    "operator": "equal",
+                    "value": ["spi"],
+                    "valueError": [null],
+                    "valueSrc": ["value"],
+                    "valueType": ["text"]
+                  },
+                  "type": "rule"
+                },
+                {
+                  "id": "bb98baba-4567-489a-bcde-f19836509c1b",
+                  "properties": {
+                    "field": "\"time\"",
+                    "fieldSrc": "field",
+                    "operator": "macros",
+                    "value": ["timeFilter"],
+                    "valueError": [null],
+                    "valueSrc": ["value"],
+                    "valueType": ["datetime"]
+                  },
+                  "type": "rule"
+                },
+                {
+                  "id": "8a889899-0123-4456-b89a-b1983680b905",
+                  "properties": {
+                    "field": "attr",
+                    "fieldSrc": "field",
+                    "operator": "equal",
+                    "value": ["ch1"],
+                    "valueError": [null],
+                    "valueSrc": ["value"],
+                    "valueType": ["text"]
+                  },
+                  "type": "rule"
+                }
+              ],
+              "id": "a99b9a89-0123-4456-b89a-b19836416458",
+              "type": "group"
+            },
+            "whereString": "(entity = 'spi' AND $__timeFilter(\"time\") AND attr = 'ch1')"
+          },
+          "table": "raw"
+        },
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "PA9F31A8E1DD881EA"
+          },
+          "editorMode": "builder",
+          "format": "time_series",
+          "hide": false,
+          "rawQuery": true,
+          "rawSql": "SELECT \"time\", value AS \"ch2\" FROM raw WHERE (entity = 'spi' AND $__timeFilter(\"time\") AND attr = 'ch2') ORDER BY \"time\" ",
+          "refId": "ch2",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [
+                  {
+                    "name": "\"time\"",
+                    "type": "functionParameter"
+                  }
+                ],
+                "type": "function"
+              },
+              {
+                "alias": "\"ch2\"",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": "functionParameter"
+                  }
+                ],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "orderBy": {
+              "property": {
+                "name": ["\"time\""],
+                "type": "string"
+              },
+              "type": "property"
+            },
+            "whereJsonTree": {
+              "children1": [
+                {
+                  "id": "a988a8b9-89ab-4cde-b012-319836457fda",
+                  "properties": {
+                    "field": "entity",
+                    "fieldSrc": "field",
+                    "operator": "equal",
+                    "value": ["spi"],
+                    "valueError": [null],
+                    "valueSrc": ["value"],
+                    "valueType": ["text"]
+                  },
+                  "type": "rule"
+                },
+                {
+                  "id": "bb98baba-4567-489a-bcde-f19836509c1b",
+                  "properties": {
+                    "field": "\"time\"",
+                    "fieldSrc": "field",
+                    "operator": "macros",
+                    "value": ["timeFilter"],
+                    "valueError": [null],
+                    "valueSrc": ["value"],
+                    "valueType": ["datetime"]
+                  },
+                  "type": "rule"
+                },
+                {
+                  "id": "8a889899-0123-4456-b89a-b1983680b905",
+                  "properties": {
+                    "field": "attr",
+                    "fieldSrc": "field",
+                    "operator": "equal",
+                    "value": ["ch2"],
+                    "valueError": [null],
+                    "valueSrc": ["value"],
+                    "valueType": ["text"]
+                  },
+                  "type": "rule"
+                }
+              ],
+              "id": "a99b9a89-0123-4456-b89a-b19836416458",
+              "type": "group"
+            },
+            "whereString": "(entity = 'spi' AND $__timeFilter(\"time\") AND attr = 'ch2')"
+          },
+          "table": "raw"
+        },
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "PA9F31A8E1DD881EA"
+          },
+          "editorMode": "builder",
+          "format": "time_series",
+          "hide": false,
+          "rawQuery": true,
+          "rawSql": "SELECT \"time\", value AS \"ch3\" FROM raw WHERE (entity = 'spi' AND $__timeFilter(\"time\") AND attr = 'ch3') ORDER BY \"time\" ",
+          "refId": "ch3",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [
+                  {
+                    "name": "\"time\"",
+                    "type": "functionParameter"
+                  }
+                ],
+                "type": "function"
+              },
+              {
+                "alias": "\"ch3\"",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": "functionParameter"
+                  }
+                ],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "orderBy": {
+              "property": {
+                "name": ["\"time\""],
+                "type": "string"
+              },
+              "type": "property"
+            },
+            "whereJsonTree": {
+              "children1": [
+                {
+                  "id": "a988a8b9-89ab-4cde-b012-319836457fda",
+                  "properties": {
+                    "field": "entity",
+                    "fieldSrc": "field",
+                    "operator": "equal",
+                    "value": ["spi"],
+                    "valueError": [null],
+                    "valueSrc": ["value"],
+                    "valueType": ["text"]
+                  },
+                  "type": "rule"
+                },
+                {
+                  "id": "bb98baba-4567-489a-bcde-f19836509c1b",
+                  "properties": {
+                    "field": "\"time\"",
+                    "fieldSrc": "field",
+                    "operator": "macros",
+                    "value": ["timeFilter"],
+                    "valueError": [null],
+                    "valueSrc": ["value"],
+                    "valueType": ["datetime"]
+                  },
+                  "type": "rule"
+                },
+                {
+                  "id": "8a889899-0123-4456-b89a-b1983680b905",
+                  "properties": {
+                    "field": "attr",
+                    "fieldSrc": "field",
+                    "operator": "equal",
+                    "value": ["ch3"],
+                    "valueError": [null],
+                    "valueSrc": ["value"],
+                    "valueType": ["text"]
+                  },
+                  "type": "rule"
+                }
+              ],
+              "id": "a99b9a89-0123-4456-b89a-b19836416458",
+              "type": "group"
+            },
+            "whereString": "(entity = 'spi' AND $__timeFilter(\"time\") AND attr = 'ch3')"
+          },
+          "table": "raw"
+        }
+      ],
+      "title": "Значения АЦП",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "PA9F31A8E1DD881EA"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineStyle": {
+              "fill": "solid"
+            },
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "__systemRef": "hideSeriesFrom",
+            "matcher": {
+              "id": "byNames",
+              "options": {
+                "mode": "exclude",
+                "names": ["temp"],
+                "prefix": "All except:",
+                "readOnly": true
+              }
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 22,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      },
+      "id": 4,
+      "options": {
+        "legend": {
+          "calcs": ["min", "max", "mean", "median", "variance", "stdDev"],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.0.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "PA9F31A8E1DD881EA"
+          },
+          "editorMode": "builder",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT \"time\", value AS \"temp\" FROM raw WHERE (entity = 'spi' AND $__timeFilter(\"time\") AND attr = 'temp') ORDER BY \"time\" ",
+          "refId": "ch0",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [
+                  {
+                    "name": "\"time\"",
+                    "type": "functionParameter"
+                  }
+                ],
+                "type": "function"
+              },
+              {
+                "alias": "\"temp\"",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": "functionParameter"
+                  }
+                ],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "orderBy": {
+              "property": {
+                "name": ["\"time\""],
+                "type": "string"
+              },
+              "type": "property"
+            },
+            "whereJsonTree": {
+              "children1": [
+                {
+                  "id": "a988a8b9-89ab-4cde-b012-319836457fda",
+                  "properties": {
+                    "field": "entity",
+                    "fieldSrc": "field",
+                    "operator": "equal",
+                    "value": ["spi"],
+                    "valueError": [null],
+                    "valueSrc": ["value"],
+                    "valueType": ["text"]
+                  },
+                  "type": "rule"
+                },
+                {
+                  "id": "bb98baba-4567-489a-bcde-f19836509c1b",
+                  "properties": {
+                    "field": "\"time\"",
+                    "fieldSrc": "field",
+                    "operator": "macros",
+                    "value": ["timeFilter"],
+                    "valueError": [null],
+                    "valueSrc": ["value"],
+                    "valueType": ["datetime"]
+                  },
+                  "type": "rule"
+                },
+                {
+                  "id": "8a889899-0123-4456-b89a-b1983680b905",
+                  "properties": {
+                    "field": "attr",
+                    "fieldSrc": "field",
+                    "operator": "equal",
+                    "value": ["temp"],
+                    "valueError": [null],
+                    "valueSrc": ["value"],
+                    "valueType": ["text"]
+                  },
+                  "type": "rule"
+                }
+              ],
+              "id": "a99b9a89-0123-4456-b89a-b19836416458",
+              "type": "group"
+            },
+            "whereString": "(entity = 'spi' AND $__timeFilter(\"time\") AND attr = 'temp')"
+          },
+          "table": "raw"
+        }
+      ],
+      "title": "Температура",
+      "type": "timeseries"
+    }
+  ],
+  "preload": false,
+  "refresh": "5s",
+  "schemaVersion": 41,
+  "tags": [],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Датчики (сырые значения)",
+  "uid": "deioh6au05b7kb",
+  "version": 8
+}

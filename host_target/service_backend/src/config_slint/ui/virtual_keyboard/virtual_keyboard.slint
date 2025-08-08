@@ -1,0 +1,233 @@
+import { LineEdit, Button, Palette } from "std-widgets.slint";
+
+import { Settings } from "./settings.slint";
+
+component KeyButton {
+    in property <image> icon;
+
+    callback clicked();
+
+    height: Settings.element_size;
+    width: Settings.element_size;
+
+    Image {
+        height: 0.8 * root.height;
+        width: 0.8 * root.width;
+        source: icon;
+        colorize: Palette.foreground;
+        image-fit: contain;
+    }
+
+    Button {
+        height: root.height;
+        width: root.width;
+        clicked => {
+            clicked()
+        }
+    }
+}
+
+export component VirtualKeyboard inherits PopupWindow {
+    in property <float> input_value;
+    in property <string> description;
+    in property <string> unit;
+    in property <length> offset_x;
+    in property <length> offset_y;
+
+    pure callback set_output_value(float);
+
+    property <string> value;
+
+    close-policy: PopupClosePolicy.close-on-click-outside;
+
+    height: 6 * Settings.element_size + 5 * Settings.spacing + 2 * Settings.border_size;
+    width: 5 * Settings.element_size + 4 * Settings.spacing + 2 * Settings.border_size;
+    x: (Settings.screen_width - self.width) / 2 - offset_x;
+    y: (Settings.screen_height - self.height) / 2 - offset_y;
+
+    init => {
+        value = input_value;
+        le.focus();
+    }
+
+    // Фон
+    Rectangle {
+        background: Colors.black;
+        height: root.height;
+        width: root.width;
+        border-radius: 8px;
+    }
+
+    // Неправильное значение
+    Rectangle {
+        x: le.absolute-position.x + 1px;
+        y: le.absolute-position.y + 1px;
+        width: le.width - 2px;
+        height: le.height - 2px;
+        background: Colors.red;
+        visible: !value.is-float();
+    }
+
+    VerticalLayout {
+        spacing: Settings.spacing;
+        width: root.width - 2 * Settings.border_size;
+        x: Settings.border_size;
+        y: Settings.border_size;
+
+        Text {
+            font-size: Settings.description_font_size;
+            height: Settings.element_size;
+            horizontal-alignment: TextHorizontalAlignment.left;
+            text: description;
+            vertical-alignment: TextVerticalAlignment.center;
+            width: parent.width;
+            wrap: TextWrap.word-wrap;
+            x: parent.x + Settings.spacing;
+        }
+
+        le := LineEdit {
+            height: Settings.element_size;
+            read-only: true;
+            text: value + " " + unit;
+            width: parent.width;
+        }
+
+        GridLayout {
+            spacing: Settings.spacing;
+            width: parent.width;
+
+            Row {
+                KeyButton {
+                    icon: @image-url("./icons/material-symbols--counter-5-rounded.svg");
+                    clicked => {
+                        value = value + "5";
+                    }
+                }
+
+                KeyButton {
+                    icon: @image-url("./icons/material-symbols--counter-6-rounded.svg");
+                    clicked => {
+                        value = value + "6";
+                    }
+                }
+
+                KeyButton {
+                    icon: @image-url("./icons/material-symbols--counter-7-rounded.svg");
+                    clicked => {
+                        value = value + "7";
+                    }
+                }
+
+                KeyButton {
+                    icon: @image-url("./icons/material-symbols--counter-8.svg");
+                    clicked => {
+                        value = value + "8";
+                    }
+                }
+
+                KeyButton {
+                    icon: @image-url("./icons/material-symbols--counter-9-rounded.svg");
+                    clicked => {
+                        value = value + "9";
+                    }
+                }
+            }
+
+            Row {
+                KeyButton {
+                    icon: @image-url("./icons/material-symbols--counter-0.svg");
+                    clicked => {
+                        value = value + "0";
+                    }
+                }
+
+                KeyButton {
+                    icon: @image-url("./icons/material-symbols--counter-1-rounded.svg");
+                    clicked => {
+                        value = value + "1";
+                    }
+                }
+
+                KeyButton {
+                    icon: @image-url("./icons/material-symbols--counter-2-rounded.svg");
+                    clicked => {
+                        value = value + "2";
+                    }
+                }
+
+                KeyButton {
+                    icon: @image-url("./icons/material-symbols--counter-3-rounded.svg");
+                    clicked => {
+                        value = value + "3";
+                    }
+                }
+
+                KeyButton {
+                    icon: @image-url("./icons/material-symbols--counter-4-rounded.svg");
+                    clicked => {
+                        value = value + "4";
+                    }
+                }
+            }
+
+            Row {
+                KeyButton {
+                    icon: @image-url("./icons/mdi--dot.svg");
+                    clicked => {
+                        value = value + ".";
+                    }
+                }
+
+                KeyButton {
+                    icon: @image-url("./icons/iconamoon--sign-minus-bold.svg");
+                    clicked => {
+                        value = value + "-";
+                    }
+                }
+
+                KeyButton { }
+
+                KeyButton {
+                    icon: @image-url("./icons/material-symbols--delete-rounded.svg");
+                    clicked => {
+                        value = ""
+                    }
+                }
+
+                KeyButton {
+                    clicked => {
+                    }
+                }
+            }
+        }
+
+        HorizontalLayout {
+            spacing: Settings.spacing;
+
+            Button {
+                colorize-icon: true;
+                height: Settings.element_size;
+                icon: @image-url("./icons/material-symbols--cancel-rounded.svg");
+                text: "Отмена";
+                width: 2.5 * Settings.element_size + 1.5 * Settings.spacing;
+                clicked => {
+                    root.close();
+                }
+            }
+
+            Button {
+                colorize-icon: true;
+                height: Settings.element_size;
+                icon: @image-url("./icons/material-symbols--check-rounded.svg");
+                text: "OK";
+                width: 2.5 * Settings.element_size + 1.5 * Settings.spacing;
+                clicked => {
+                    if (value.is-float()) {
+                        set_output_value(value.to-float());
+                        root.close();
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,117 @@
+import { Button, HorizontalBox } from "std-widgets.slint";
+
+export component Cross inherits Path {
+    width: 20px;
+    height: 20px;
+    stroke: white;
+    stroke-width: 3px;
+
+    MoveTo {
+        x: 50;
+        y: 0;
+    }
+
+    LineTo {
+        x: 50;
+        y: 100;
+    }
+
+    MoveTo {
+        x: 0;
+        y: 50;
+    }
+
+    LineTo {
+        x: 100;
+        y: 50;
+    }
+}
+
+export component TouchCalibration {
+    in property <string> touch_coords: "Touch: x=000; y=000";
+    in property <string> slint_coords: "Slint: x=000; y=000";
+
+    callback closed();
+
+    width: 800px;
+    height: 480px;
+    z: 100.0;
+
+    Rectangle {
+        x: parent.x;
+        y: parent.y;
+        width: parent.width;
+        height: parent.height;
+        background: Colors.black;
+    }
+
+    VerticalLayout {
+        alignment: center;
+        spacing: 40px;
+
+        Text {
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            text: touch_coords;
+        }
+
+        Text {
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            text: slint_coords;
+        }
+
+        HorizontalLayout {
+            spacing: 50px;
+            alignment: center;
+
+            property <int> counter;
+            Button {
+                height: 50px;
+                width: 160px;
+                text: "Click me";
+                clicked => {
+                    counter += 1;
+                    clicked_text.text = "clicked: " + counter;
+                }
+            }
+
+            clicked_text := Text {
+                vertical-alignment: center;
+                text: "clicked: 0";
+            }
+        }
+
+        HorizontalLayout {
+            alignment: center;
+            padding-top: 50px;
+
+            Button {
+                height: 50px;
+                width: 160px;
+                text: "Закрыть";
+                clicked => {closed();}
+            }
+        }
+    }
+
+    Cross {
+        x: 10px;
+        y: 10px;
+    }
+
+    Cross {
+        x: 770px;
+        y: 10px;
+    }
+
+    Cross {
+        x: 10px;
+        y: 450px;
+    }
+
+    Cross {
+        x: 770px;
+        y: 450px;
+    }
+}

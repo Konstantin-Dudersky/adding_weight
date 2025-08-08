@@ -1,0 +1,72 @@
+import { Header } from "./components.slint";
+
+export component ScreenMath {
+    in property <string> weight_raw: "000.0";
+    in property <string> weight_after_window: "000.0";
+    in property <string> weight_after_moving_average: "000.0";
+
+    property <length> COL_0_WIDTH: 150px;
+    property <length> COL_1_WIDTH: 150px;
+
+    VerticalLayout {
+
+        alignment: LayoutAlignment.start;
+        spacing: 20px;
+        padding: 20px;
+
+        Header {
+            text: "Обработка сигнала";
+        }
+
+        HorizontalLayout {
+            height: 50px;
+
+            Text {
+                width: COL_0_WIDTH;
+                vertical-alignment: center;
+                text: "Исходное значение";
+            }
+
+            Text {
+                horizontal-alignment: center;
+                vertical-alignment: center;
+                width: COL_1_WIDTH;
+                text: weight_raw;
+            }
+        }
+
+        HorizontalLayout {
+            height: 50px;
+
+            Text {
+                width: COL_0_WIDTH;
+                vertical-alignment: center;
+                text: "Выборка по интервалу";
+            }
+
+            Text {
+                horizontal-alignment: center;
+                vertical-alignment: center;
+                width: COL_1_WIDTH;
+                text: weight_after_window;
+            }
+        }
+
+        HorizontalLayout {
+            height: 50px;
+
+            Text {
+                width: COL_0_WIDTH;
+                vertical-alignment: center;
+                text: "Скользящее среднее";
+            }
+
+            Text {
+                horizontal-alignment: center;
+                vertical-alignment: center;
+                width: COL_1_WIDTH;
+                text: weight_after_moving_average;
+            }
+        }
+    }
+}

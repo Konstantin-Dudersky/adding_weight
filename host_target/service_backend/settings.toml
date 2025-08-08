@@ -1,0 +1,10 @@
+ch0_zero_saved = 0.0
+ch1_zero_saved = 0.0
+ch2_zero_saved = 0.0
+ch3_zero_saved = 0.0
+ch0_coef_saved = 0.0
+ch1_coef_saved = 0.0
+ch2_coef_saved = 0.0
+ch3_coef_saved = 0.0
+weight_for_calc_coef_saved = 0.0
+length_torque_saved = 6.0

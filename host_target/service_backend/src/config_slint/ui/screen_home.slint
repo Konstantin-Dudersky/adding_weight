@@ -1,0 +1,91 @@
+import { Button, LineEdit, Palette } from "std-widgets.slint";
+
+import { Header } from "./components.slint";
+import {VirtualKeyboard} from "./virtual_keyboard/virtual_keyboard.slint";
+import { LineEditKeyboard } from "./virtual_keyboard/line_edit_keyboard.slint";
+
+export component ScreenHome {
+    in property <float> weight_without_tare;
+    in property <float> weight_with_tare;
+    in property <float> tare;
+
+    in property <float> length_torque;
+    in property <float> torque;
+
+    callback set_tare();
+    callback reset_tare();
+    pure callback set_length_torque(float);
+
+    VerticalLayout {
+        alignment: LayoutAlignment.start;
+        spacing: 20px;
+        padding: 20px;
+        height: parent.height;
+
+        HorizontalLayout {
+            vertical-stretch: 100.0;
+            padding-top: 20px;
+            padding-bottom: 10px;
+
+            Text {
+                horizontal-alignment: center;
+                vertical-alignment: center;
+                text: "Вес: " + weight_without_tare.to-fixed(1) + " г";
+                font-size: 50px;
+            }
+        }
+
+        Text {
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            text: "Момент: " + torque.to-fixed(2) + " Н⋅м";
+            font-size: 50px;
+        }
+
+        Text {
+            height: 60px;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            text: "Полный вес: " + weight_with_tare.to-fixed(1) + "; тара: " + tare + "; плечо: " + length_torque.to-fixed(3) + " м";
+        }
+
+        HorizontalLayout {
+            spacing: 20px;
+
+            Button {
+                width: 200px;
+                height: 60px;
+                text: "Тарировать";
+                clicked => {
+                    set_tare();
+                }
+            }
+
+            Button {
+                width: 200px;
+                height: 60px;
+                text: "Сбросить тару";
+                clicked => {
+                    reset_tare();
+                }
+            }
+
+            // Button {
+            //     text: "Keyboard";
+            //     clicked => {
+            //         vk1.show();
+            //     }
+            // }
+
+            LineEditKeyboard {
+                input_value: length_torque;
+                description: "Плечо, в метрах";
+                precision: 3;
+                unit: "м";
+                set_output_value(value) => {
+                    set_length_torque(value)
+                }
+            }
+        }
+    }
+}

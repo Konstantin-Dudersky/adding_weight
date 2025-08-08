@@ -1,0 +1,12 @@
+[Unit]
+Description=Weight Scale Application
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/root
+ExecStart=service_rpi
+TimeoutStartSec=0
+
+[Install]
+WantedBy=multi-user.target

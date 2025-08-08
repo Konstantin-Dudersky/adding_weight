@@ -1,0 +1,720 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 1,
+  "links": [],
+  "panels": [
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "PA9F31A8E1DD881EA"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "axisSoftMin": 0,
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "math_weight_after_moving_average.value"
+            },
+            "properties": [
+              {
+                "id": "custom.lineWidth",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "math_weight_after_window.value"
+            },
+            "properties": [
+              {
+                "id": "custom.drawStyle",
+                "value": "points"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 28,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "legend": {
+          "calcs": [
+            "median",
+            "min",
+            "max",
+            "mean",
+            "stdDev",
+            "variance",
+            "range"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.0.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "PA9F31A8E1DD881EA"
+          },
+          "editorMode": "builder",
+          "format": "time_series",
+          "rawSql": "SELECT \"time\", value AS \"ch0\" FROM raw WHERE ($__timeFilter(\"time\") AND entity = 'weight' AND attr = 'ch0') ",
+          "refId": "ch0",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [
+                  {
+                    "name": "\"time\"",
+                    "type": "functionParameter"
+                  }
+                ],
+                "type": "function"
+              },
+              {
+                "alias": "\"ch0\"",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": "functionParameter"
+                  }
+                ],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "whereJsonTree": {
+              "children1": [
+                {
+                  "id": "89bbbbbb-89ab-4cde-b012-319873feb736",
+                  "properties": {
+                    "field": "\"time\"",
+                    "fieldSrc": "field",
+                    "operator": "macros",
+                    "value": [
+                      "timeFilter"
+                    ],
+                    "valueError": [
+                      null
+                    ],
+                    "valueSrc": [
+                      "value"
+                    ],
+                    "valueType": [
+                      "datetime"
+                    ]
+                  },
+                  "type": "rule"
+                },
+                {
+                  "id": "88bb98aa-4567-489a-bcde-f19873fecb3e",
+                  "properties": {
+                    "field": "entity",
+                    "fieldSrc": "field",
+                    "operator": "equal",
+                    "value": [
+                      "weight"
+                    ],
+                    "valueError": [
+                      null
+                    ],
+                    "valueSrc": [
+                      "value"
+                    ],
+                    "valueType": [
+                      "text"
+                    ]
+                  },
+                  "type": "rule"
+                },
+                {
+                  "id": "ab9a9bab-0123-4456-b89a-b19873fef9de",
+                  "properties": {
+                    "field": "attr",
+                    "fieldSrc": "field",
+                    "operator": "equal",
+                    "value": [
+                      "ch0"
+                    ],
+                    "valueError": [
+                      null
+                    ],
+                    "valueSrc": [
+                      "value"
+                    ],
+                    "valueType": [
+                      "text"
+                    ]
+                  },
+                  "type": "rule"
+                }
+              ],
+              "id": "988988ab-0123-4456-b89a-b19873fbf281",
+              "type": "group"
+            },
+            "whereString": "($__timeFilter(\"time\") AND entity = 'weight' AND attr = 'ch0')"
+          },
+          "table": "raw"
+        },
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "PA9F31A8E1DD881EA"
+          },
+          "editorMode": "builder",
+          "format": "time_series",
+          "hide": false,
+          "rawSql": "SELECT \"time\", value AS \"ch1\" FROM raw WHERE ($__timeFilter(\"time\") AND entity = 'weight' AND attr = 'ch1') ",
+          "refId": "ch1",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [
+                  {
+                    "name": "\"time\"",
+                    "type": "functionParameter"
+                  }
+                ],
+                "type": "function"
+              },
+              {
+                "alias": "\"ch1\"",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": "functionParameter"
+                  }
+                ],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "whereJsonTree": {
+              "children1": [
+                {
+                  "id": "89bbbbbb-89ab-4cde-b012-319873feb736",
+                  "properties": {
+                    "field": "\"time\"",
+                    "fieldSrc": "field",
+                    "operator": "macros",
+                    "value": [
+                      "timeFilter"
+                    ],
+                    "valueError": [
+                      null
+                    ],
+                    "valueSrc": [
+                      "value"
+                    ],
+                    "valueType": [
+                      "datetime"
+                    ]
+                  },
+                  "type": "rule"
+                },
+                {
+                  "id": "88bb98aa-4567-489a-bcde-f19873fecb3e",
+                  "properties": {
+                    "field": "entity",
+                    "fieldSrc": "field",
+                    "operator": "equal",
+                    "value": [
+                      "weight"
+                    ],
+                    "valueError": [
+                      null
+                    ],
+                    "valueSrc": [
+                      "value"
+                    ],
+                    "valueType": [
+                      "text"
+                    ]
+                  },
+                  "type": "rule"
+                },
+                {
+                  "id": "ab9a9bab-0123-4456-b89a-b19873fef9de",
+                  "properties": {
+                    "field": "attr",
+                    "fieldSrc": "field",
+                    "operator": "equal",
+                    "value": [
+                      "ch1"
+                    ],
+                    "valueError": [
+                      null
+                    ],
+                    "valueSrc": [
+                      "value"
+                    ],
+                    "valueType": [
+                      "text"
+                    ]
+                  },
+                  "type": "rule"
+                }
+              ],
+              "id": "988988ab-0123-4456-b89a-b19873fbf281",
+              "type": "group"
+            },
+            "whereString": "($__timeFilter(\"time\") AND entity = 'weight' AND attr = 'ch1')"
+          },
+          "table": "raw"
+        },
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "PA9F31A8E1DD881EA"
+          },
+          "editorMode": "builder",
+          "format": "time_series",
+          "hide": false,
+          "rawSql": "SELECT \"time\", value AS \"ch2\" FROM raw WHERE ($__timeFilter(\"time\") AND entity = 'weight' AND attr = 'ch2') ",
+          "refId": "ch2",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [
+                  {
+                    "name": "\"time\"",
+                    "type": "functionParameter"
+                  }
+                ],
+                "type": "function"
+              },
+              {
+                "alias": "\"ch2\"",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": "functionParameter"
+                  }
+                ],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "whereJsonTree": {
+              "children1": [
+                {
+                  "id": "89bbbbbb-89ab-4cde-b012-319873feb736",
+                  "properties": {
+                    "field": "\"time\"",
+                    "fieldSrc": "field",
+                    "operator": "macros",
+                    "value": [
+                      "timeFilter"
+                    ],
+                    "valueError": [
+                      null
+                    ],
+                    "valueSrc": [
+                      "value"
+                    ],
+                    "valueType": [
+                      "datetime"
+                    ]
+                  },
+                  "type": "rule"
+                },
+                {
+                  "id": "88bb98aa-4567-489a-bcde-f19873fecb3e",
+                  "properties": {
+                    "field": "entity",
+                    "fieldSrc": "field",
+                    "operator": "equal",
+                    "value": [
+                      "weight"
+                    ],
+                    "valueError": [
+                      null
+                    ],
+                    "valueSrc": [
+                      "value"
+                    ],
+                    "valueType": [
+                      "text"
+                    ]
+                  },
+                  "type": "rule"
+                },
+                {
+                  "id": "ab9a9bab-0123-4456-b89a-b19873fef9de",
+                  "properties": {
+                    "field": "attr",
+                    "fieldSrc": "field",
+                    "operator": "equal",
+                    "value": [
+                      "ch2"
+                    ],
+                    "valueError": [
+                      null
+                    ],
+                    "valueSrc": [
+                      "value"
+                    ],
+                    "valueType": [
+                      "text"
+                    ]
+                  },
+                  "type": "rule"
+                }
+              ],
+              "id": "988988ab-0123-4456-b89a-b19873fbf281",
+              "type": "group"
+            },
+            "whereString": "($__timeFilter(\"time\") AND entity = 'weight' AND attr = 'ch2')"
+          },
+          "table": "raw"
+        },
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "PA9F31A8E1DD881EA"
+          },
+          "editorMode": "builder",
+          "format": "time_series",
+          "hide": false,
+          "rawSql": "SELECT \"time\", value AS \"ch3\" FROM raw WHERE ($__timeFilter(\"time\") AND entity = 'weight' AND attr = 'ch3') ",
+          "refId": "ch3",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [
+                  {
+                    "name": "\"time\"",
+                    "type": "functionParameter"
+                  }
+                ],
+                "type": "function"
+              },
+              {
+                "alias": "\"ch3\"",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": "functionParameter"
+                  }
+                ],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "whereJsonTree": {
+              "children1": [
+                {
+                  "id": "89bbbbbb-89ab-4cde-b012-319873feb736",
+                  "properties": {
+                    "field": "\"time\"",
+                    "fieldSrc": "field",
+                    "operator": "macros",
+                    "value": [
+                      "timeFilter"
+                    ],
+                    "valueError": [
+                      null
+                    ],
+                    "valueSrc": [
+                      "value"
+                    ],
+                    "valueType": [
+                      "datetime"
+                    ]
+                  },
+                  "type": "rule"
+                },
+                {
+                  "id": "88bb98aa-4567-489a-bcde-f19873fecb3e",
+                  "properties": {
+                    "field": "entity",
+                    "fieldSrc": "field",
+                    "operator": "equal",
+                    "value": [
+                      "weight"
+                    ],
+                    "valueError": [
+                      null
+                    ],
+                    "valueSrc": [
+                      "value"
+                    ],
+                    "valueType": [
+                      "text"
+                    ]
+                  },
+                  "type": "rule"
+                },
+                {
+                  "id": "ab9a9bab-0123-4456-b89a-b19873fef9de",
+                  "properties": {
+                    "field": "attr",
+                    "fieldSrc": "field",
+                    "operator": "equal",
+                    "value": [
+                      "ch3"
+                    ],
+                    "valueError": [
+                      null
+                    ],
+                    "valueSrc": [
+                      "value"
+                    ],
+                    "valueType": [
+                      "text"
+                    ]
+                  },
+                  "type": "rule"
+                }
+              ],
+              "id": "988988ab-0123-4456-b89a-b19873fbf281",
+              "type": "group"
+            },
+            "whereString": "($__timeFilter(\"time\") AND entity = 'weight' AND attr = 'ch3')"
+          },
+          "table": "raw"
+        },
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "PA9F31A8E1DD881EA"
+          },
+          "editorMode": "builder",
+          "format": "time_series",
+          "hide": false,
+          "rawSql": "SELECT \"time\", value AS \"full_weight\" FROM raw WHERE ($__timeFilter(\"time\") AND entity = 'weight' AND attr = 'full_weight') ",
+          "refId": "full_weight",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [
+                  {
+                    "name": "\"time\"",
+                    "type": "functionParameter"
+                  }
+                ],
+                "type": "function"
+              },
+              {
+                "alias": "\"full_weight\"",
+                "parameters": [
+                  {
+                    "name": "value",
+                    "type": "functionParameter"
+                  }
+                ],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "whereJsonTree": {
+              "children1": [
+                {
+                  "id": "89bbbbbb-89ab-4cde-b012-319873feb736",
+                  "properties": {
+                    "field": "\"time\"",
+                    "fieldSrc": "field",
+                    "operator": "macros",
+                    "value": [
+                      "timeFilter"
+                    ],
+                    "valueError": [
+                      null
+                    ],
+                    "valueSrc": [
+                      "value"
+                    ],
+                    "valueType": [
+                      "datetime"
+                    ]
+                  },
+                  "type": "rule"
+                },
+                {
+                  "id": "88bb98aa-4567-489a-bcde-f19873fecb3e",
+                  "properties": {
+                    "field": "entity",
+                    "fieldSrc": "field",
+                    "operator": "equal",
+                    "value": [
+                      "weight"
+                    ],
+                    "valueError": [
+                      null
+                    ],
+                    "valueSrc": [
+                      "value"
+                    ],
+                    "valueType": [
+                      "text"
+                    ]
+                  },
+                  "type": "rule"
+                },
+                {
+                  "id": "ab9a9bab-0123-4456-b89a-b19873fef9de",
+                  "properties": {
+                    "field": "attr",
+                    "fieldSrc": "field",
+                    "operator": "equal",
+                    "value": [
+                      "full_weight"
+                    ],
+                    "valueError": [
+                      null
+                    ],
+                    "valueSrc": [
+                      "value"
+                    ],
+                    "valueType": [
+                      "text"
+                    ]
+                  },
+                  "type": "rule"
+                }
+              ],
+              "id": "988988ab-0123-4456-b89a-b19873fbf281",
+              "type": "group"
+            },
+            "whereString": "($__timeFilter(\"time\") AND entity = 'weight' AND attr = 'full_weight')"
+          },
+          "table": "raw"
+        }
+      ],
+      "title": "Значения веса",
+      "type": "timeseries"
+    }
+  ],
+  "preload": false,
+  "refresh": "5s",
+  "schemaVersion": 41,
+  "tags": [],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Обработка значения веса",
+  "uid": "eejnoknkxp3pce",
+  "version": 4
+}

@@ -1,0 +1,25 @@
+import { Button } from "std-widgets.slint";
+export component IconButton {
+    in property <image> icon;
+    callback clicked();
+
+
+    Button {
+        height: root.height;
+        width: root.width;
+    }
+
+    Image {
+        height: 0.8 * root.height;
+        width: 0.8 * root.width;
+        source: icon;
+        colorize: Colors.white;
+        image-fit: contain;
+    }
+
+    TouchArea {
+        height: root.height;
+        width: root.width;
+        clicked => {clicked()}
+    }
+}

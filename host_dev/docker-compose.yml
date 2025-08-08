@@ -1,0 +1,22 @@
+services:
+  grafana:
+    container_name: grafana
+    hostname: grafana
+    image: grafana/grafana:11.6.0 # https://hub.docker.com/r/grafana/grafana/tags
+    environment:
+      - GF_PATHS_PROVISIONING=/etc/grafana/provisioning
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Admin
+      - GF_SECURITY_ALLOW_EMBEDDING=true
+        # настройки источника - InfluxDB
+      - INFLUXDB_HOST=target
+      - INFLUXDB_PORT=8181
+      - INFLUXDB_dbName=mydb
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./grafana/datasources:/etc/grafana/provisioning/datasources
+      - ./grafana/dashboards:/etc/grafana/provisioning/dashboards
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    network_mode: host
