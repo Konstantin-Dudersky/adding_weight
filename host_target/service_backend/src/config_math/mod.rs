@@ -31,7 +31,7 @@ pub fn cmp() -> Component<Config<Msg, IntMsg>, Msg> {
                     IntMsg::AfterWindow(v) => Some(v),
                     _ => None,
                 },
-                fn_input_count: |_| Some(15),
+                fn_input_count: |_| Some(10),
                 fn_output: |v| IntMsg::AfterMovingAverage(v),
             },
         ],

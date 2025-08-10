@@ -12,6 +12,7 @@ pub enum Msg {
     MMath(MMath),
     MSpiMaster(MSpiMaster),
     MFilesystem(MFilesystem),
+    MPlc(MPlc),
 }
 
 impl MsgDataBound for Msg {}
@@ -49,7 +50,16 @@ pub enum MSlint {
     Ch3Calibrate,
     SetTare,
     ResetTare,
+    Start,
+    Stop,
+    NextStep,
     SetLengthTorque(f64),
+    RecipeComp0Mass(f64),
+    RecipeComp0Tol(f64),
+    RecipeComp1Mass(f64),
+    RecipeComp1Tol(f64),
+    RecipeComp2Mass(f64),
+    RecipeComp2Tol(f64),
 }
 
 #[derive(Clone, Debug, Deserialize, MsgKey, PartialEq, Serialize)]
@@ -71,7 +81,6 @@ pub enum MDerive {
         full_weight: f64,
         tare: f64,
         weight_without_tare: f64,
-        torque: f64,
     },
     ZeroingExecuted {
         ch0_zero: f64,
@@ -103,6 +112,20 @@ pub enum MFilesystem {
         ch2_coef_saved: f64,
         ch3_coef_saved: f64,
         weight_for_calc_coef_saved: f64,
-        length_torque_saved: f64,
+        recipe_comp0_mass: f64,
+        recipe_comp0_tol: f64,
+        recipe_comp1_mass: f64,
+        recipe_comp1_tol: f64,
+        recipe_comp2_mass: f64,
+        recipe_comp2_tol: f64,
     },
+}
+
+#[derive(Clone, Debug, Deserialize, MsgKey, PartialEq, Serialize)]
+pub enum MPlc {
+    Run(bool),
+    CurrentStep(usize),
+    AllSteps(usize),
+    WeightInTolerance(bool),
+    WeightDeviation(f64),
 }

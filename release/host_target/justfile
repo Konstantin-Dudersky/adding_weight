@@ -1,0 +1,17 @@
+set dotenv-load
+
+download:
+    nu service_backend/scripts/download.nu
+    nu scripts/download.nu
+
+release:
+    nu service_backend/scripts/release.nu
+
+upload:
+	scp -r ../release/$HOST_ID root@target:~
+
+host_start:
+    docker compose --profile target up -d
+
+host_stop:
+    docker compose --profile target down

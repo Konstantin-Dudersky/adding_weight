@@ -21,7 +21,7 @@ pub fn cmp() -> Component<Config<Msg>, Msg> {
                     ch2_coef_saved,
                     ch3_coef_saved,
                     weight_for_calc_coef_saved,
-                    length_torque_saved,
+                    ..
                 } => {
                     buffer.ch0_zero_saved = *ch0_zero_saved;
                     buffer.ch1_zero_saved = *ch1_zero_saved;
@@ -32,7 +32,6 @@ pub fn cmp() -> Component<Config<Msg>, Msg> {
                     buffer.ch2_coef_saved = *ch2_coef_saved;
                     buffer.ch3_coef_saved = *ch3_coef_saved;
                     buffer.weight_for_calc_coef_saved = *weight_for_calc_coef_saved;
-                    buffer.length_torque_saved = *length_torque_saved;
                 }
             },
 
@@ -119,8 +118,6 @@ pub fn cmp() -> Component<Config<Msg>, Msg> {
             let ch3 = (buffer.ch3_adc - buffer.ch3_zero_saved) * buffer.ch3_coef_saved;
             let full_weight = buffer.calc_full_weight();
 
-            let torque = full_weight / 1000.0 * buffer.length_torque_saved * 9.81;
-
             let msg = MDerive::WeightValues {
                 ch0_calibrated: ch0,
                 ch1_calibrated: ch1,
@@ -129,7 +126,6 @@ pub fn cmp() -> Component<Config<Msg>, Msg> {
                 full_weight,
                 tare: buffer.tare,
                 weight_without_tare: full_weight - buffer.tare,
-                torque,
             };
             msgs.push(msg);
 
@@ -174,7 +170,6 @@ struct Buffer {
     pub ch3_coef_saved: f64,
     pub weight_for_calc_coef_saved: f64,
     pub tare: f64,
-    pub length_torque_saved: f64,
 }
 impl Buffer {
     pub fn calc_full_weight(&self) -> f64 {

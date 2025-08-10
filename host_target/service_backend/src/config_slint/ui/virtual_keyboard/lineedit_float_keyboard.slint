@@ -1,26 +1,23 @@
 import { LineEdit } from "std-widgets.slint";
 
-import { VirtualKeyboard } from "./virtual_keyboard.slint";
+import { FloatKeyboard } from "./float_keyboard.slint";
 
-export component LineEditKeyboard {
+export component LineEditFloatKeyboard {
     in property <float> input_value;
     in property <string> description;
     in property <string> unit;
     in property <int> precision: 1;
 
-    width: 200px;
-    height: 60px;
+    callback value_changed(float);
 
-    pure callback set_output_value(float);
-
-    virtual_keyboard := VirtualKeyboard {
+    virtual_keyboard := FloatKeyboard {
         input_value: input_value;
         description: description;
         unit: unit;
         offset_x: root.absolute-position.x;
         offset_y: root.absolute-position.y;
-        set_output_value(value) => {
-            set_output_value(value)
+        value_changed(value) => {
+            value_changed(value)
         }
     }
 

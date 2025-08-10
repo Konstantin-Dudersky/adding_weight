@@ -27,14 +27,14 @@ component KeyButton {
     }
 }
 
-export component VirtualKeyboard inherits PopupWindow {
+export component FloatKeyboard inherits PopupWindow {
     in property <float> input_value;
     in property <string> description;
     in property <string> unit;
     in property <length> offset_x;
     in property <length> offset_y;
 
-    pure callback set_output_value(float);
+    callback value_changed(float);
 
     property <string> value;
 
@@ -223,7 +223,7 @@ export component VirtualKeyboard inherits PopupWindow {
                 width: 2.5 * Settings.element_size + 1.5 * Settings.spacing;
                 clicked => {
                     if (value.is-float()) {
-                        set_output_value(value.to-float());
+                        value_changed(value.to-float());
                         root.close();
                     }
                 }

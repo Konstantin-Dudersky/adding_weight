@@ -43,7 +43,6 @@ pub fn cmp() -> Component<Config<Msg>, Msg> {
                         full_weight,
                         tare,
                         weight_without_tare,
-                        torque,
                     } => {
                         vec![
                             Row::new_simple("weight", "ch0", *ch0_calibrated),
@@ -53,7 +52,6 @@ pub fn cmp() -> Component<Config<Msg>, Msg> {
                             Row::new_simple("weight", "full_weight", *full_weight),
                             Row::new_simple("weight", "tare", *tare),
                             Row::new_simple("weight", "weight_without_tare", *weight_without_tare),
-                            Row::new_simple("weight", "torque", *torque),
                         ]
                     }
                     _ => return None,

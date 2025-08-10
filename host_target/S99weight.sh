@@ -5,14 +5,14 @@
 ### END INIT INFO
 
 
-cd /root
+cd /root/host_target/service_backend
 
 case "$1" in
 	start)
-		./service_rpi &
+		./service_backend &
 	;;
 	stop)
-		killall -q service_rpi
+		killall -q service_backend
 	;;
 	*)
 		echo "Usage: <servicename> {start|stop|status|reload|restart[|probe]"

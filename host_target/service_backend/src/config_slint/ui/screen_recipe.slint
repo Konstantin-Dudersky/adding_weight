@@ -1,0 +1,158 @@
+import { Header } from "./components.slint";
+import { LineEditFloatKeyboard } from "./virtual_keyboard/lineedit_float_keyboard.slint";
+import { Input, Output } from "./global.slint";
+
+
+global Settings {
+    out property <length> col0_width: 150px;
+    out property <length> col1_width: 200px;
+    out property <length> col2_width: 200px;
+    out property <length> row_height: 50px;
+}
+
+export component ScreenRecipe {
+
+    VerticalLayout {
+        alignment: LayoutAlignment.start;
+        spacing: 10px;
+        padding: 20px;
+
+        Header {
+            text: "Рецепт";
+        }
+
+        HorizontalLayout {
+            alignment: LayoutAlignment.start;
+            spacing: 20px;
+
+            Text {
+                height: Settings.row_height;
+                horizontal-alignment: TextHorizontalAlignment.center;
+                text: "Компонент";
+                vertical-alignment: TextVerticalAlignment.center;
+                width: Settings.col0_width;
+            }
+
+            Text {
+                height: Settings.row_height;
+                horizontal-alignment: TextHorizontalAlignment.center;
+                text: "Масса";
+                vertical-alignment: TextVerticalAlignment.center;
+                width: Settings.col1_width;
+            }
+
+            Text {
+                height: Settings.row_height;
+                horizontal-alignment: TextHorizontalAlignment.center;
+                text: "Допуск";
+                vertical-alignment: TextVerticalAlignment.center;
+                width: Settings.col2_width;
+            }
+        }
+
+        HorizontalLayout {
+            alignment: LayoutAlignment.start;
+            spacing: 20px;
+
+            Text {
+                height: Settings.row_height;
+                horizontal-alignment: TextHorizontalAlignment.center;
+                text: "Компонент 1";
+                vertical-alignment: TextVerticalAlignment.center;
+                width: Settings.col0_width;
+            }
+
+            LineEditFloatKeyboard {
+                input_value: Input.recipe_comp0_mass;
+                description: "Масса компонента 1";
+                unit: "г";
+                height: Settings.row_height;
+                width: Settings.col1_width;
+                value_changed(v) => {
+                    Output.recipe_comp0_mass(v);
+                }
+            }
+
+            LineEditFloatKeyboard {
+                input_value: Input.recipe_comp0_tol;
+                description: "Допуск компонента 1";
+                unit: "г";
+                height: Settings.row_height;
+                width: Settings.col2_width;
+                value_changed(v) => {
+                    Output.recipe_comp0_tol(v);
+                }
+            }
+        }
+
+        HorizontalLayout {
+            alignment: LayoutAlignment.start;
+            spacing: 20px;
+
+            Text {
+                height: Settings.row_height;
+                horizontal-alignment: TextHorizontalAlignment.center;
+                text: "Компонент 2";
+                vertical-alignment: TextVerticalAlignment.center;
+                width: Settings.col0_width;
+            }
+
+            LineEditFloatKeyboard {
+                input_value: Input.recipe_comp1_mass;
+                description: "Масса компонента 2";
+                unit: "г";
+                height: Settings.row_height;
+                width: Settings.col1_width;
+                value_changed(v) => {
+                    Output.recipe_comp1_mass(v);
+                }
+            }
+
+            LineEditFloatKeyboard {
+                input_value: Input.recipe_comp1_tol;
+                description: "Допуск компонента 2";
+                unit: "г";
+                height: Settings.row_height;
+                width: Settings.col2_width;
+                value_changed(v) => {
+                    Output.recipe_comp1_tol(v);
+                }
+            }
+        }
+
+        HorizontalLayout {
+            alignment: LayoutAlignment.start;
+            spacing: 20px;
+
+            Text {
+                height: Settings.row_height;
+                horizontal-alignment: TextHorizontalAlignment.center;
+                text: "Компонент 3";
+                vertical-alignment: TextVerticalAlignment.center;
+                width: Settings.col0_width;
+            }
+
+            LineEditFloatKeyboard {
+                input_value: Input.recipe_comp2_mass;
+                description: "Масса компонента 3";
+                unit: "г";
+                height: Settings.row_height;
+                width: Settings.col1_width;
+                value_changed(v) => {
+                    Output.recipe_comp2_mass(v);
+                }
+            }
+
+            LineEditFloatKeyboard {
+                input_value: Input.recipe_comp2_tol;
+                description: "Допуск компонента 3";
+                unit: "г";
+                height: Settings.row_height;
+                width: Settings.col2_width;
+                value_changed(v) => {
+                    Output.recipe_comp2_tol(v);
+                }
+            }
+        }
+    }
+}

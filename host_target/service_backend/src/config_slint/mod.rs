@@ -2,9 +2,8 @@ use std::time::Duration;
 
 use rsiot::{components::cmp_slint::*, executor::Component};
 use slint::{ComponentHandle, SharedString, Weak, platform::WindowEvent};
-use tracing::info;
 
-use crate::{MainWindow, SlintInput, SlintOutput, messages::*};
+use crate::{Input, MainWindow, Output, messages::*};
 
 #[allow(clippy::single_match)]
 #[allow(clippy::collapsible_match)]
@@ -12,7 +11,7 @@ pub fn cmp(slint_window: Weak<MainWindow>) -> Component<Config<Msg, MainWindow>,
     let config = Config {
         slint_window,
         fn_input: |msg, w| {
-            let input_data = w.global::<SlintInput>();
+            let input = w.global::<Input>();
 
             match msg {
                 Msg::MDerive(msg) => match msg {
@@ -24,17 +23,15 @@ pub fn cmp(slint_window: Weak<MainWindow>) -> Component<Config<Msg, MainWindow>,
                         full_weight,
                         tare,
                         weight_without_tare,
-                        torque,
                     } => {
-                        input_data.set_ch0_weight(ch0_calibrated as f32);
-                        input_data.set_ch1_weight(ch1_calibrated as f32);
-                        input_data.set_ch2_weight(ch2_calibrated as f32);
-                        input_data.set_ch3_weight(ch3_calibrated as f32);
+                        input.set_ch0_weight(ch0_calibrated as f32);
+                        input.set_ch1_weight(ch1_calibrated as f32);
+                        input.set_ch2_weight(ch2_calibrated as f32);
+                        input.set_ch3_weight(ch3_calibrated as f32);
 
-                        input_data.set_weight_with_tare(full_weight as f32);
-                        input_data.set_tare(tare as f32);
-                        input_data.set_weight_without_tare(weight_without_tare as f32);
-                        input_data.set_torque(torque as f32);
+                        input.set_weight_with_tare(full_weight as f32);
+                        input.set_tare(tare as f32);
+                        input.set_weight_without_tare(weight_without_tare as f32);
                     }
                     _ => (),
                 },
@@ -46,42 +43,61 @@ pub fn cmp(slint_window: Weak<MainWindow>) -> Component<Config<Msg, MainWindow>,
                         ch2_coef_saved,
                         ch3_coef_saved,
                         weight_for_calc_coef_saved,
-                        length_torque_saved,
+                        recipe_comp0_mass,
+                        recipe_comp0_tol,
+                        recipe_comp1_mass,
+                        recipe_comp1_tol,
+                        recipe_comp2_mass,
+                        recipe_comp2_tol,
                         ..
                     } => {
-                        input_data.set_ch0_coef(ch0_coef_saved as f32);
-                        input_data.set_ch1_coef(ch1_coef_saved as f32);
-                        input_data.set_ch2_coef(ch2_coef_saved as f32);
-                        input_data.set_ch3_coef(ch3_coef_saved as f32);
-                        input_data.set_weight_for_calc_coef(weight_for_calc_coef_saved as f32);
-                        input_data.set_length_torque(length_torque_saved as f32);
+                        input.set_ch0_coef(ch0_coef_saved as f32);
+                        input.set_ch1_coef(ch1_coef_saved as f32);
+                        input.set_ch2_coef(ch2_coef_saved as f32);
+                        input.set_ch3_coef(ch3_coef_saved as f32);
+                        input.set_weight_for_calc_coef(weight_for_calc_coef_saved as f32);
+                        input.set_recipe_comp0_mass(recipe_comp0_mass as f32);
+                        input.set_recipe_comp0_tol(recipe_comp0_tol as f32);
+                        input.set_recipe_comp1_mass(recipe_comp1_mass as f32);
+                        input.set_recipe_comp1_tol(recipe_comp1_tol as f32);
+                        input.set_recipe_comp2_mass(recipe_comp2_mass as f32);
+                        input.set_recipe_comp2_tol(recipe_comp2_tol as f32);
                     }
                 },
 
                 Msg::MSpiMaster(msg) => match msg {
                     MSpiMaster::AdcCh0(value) => {
-                        input_data.set_ch0_adc(value.v() as f32);
+                        input.set_ch0_adc(value.v() as f32);
                     }
                     MSpiMaster::AdcCh1(value) => {
-                        input_data.set_ch1_adc(value.v() as f32);
+                        input.set_ch1_adc(value.v() as f32);
                     }
                     MSpiMaster::AdcCh2(value) => {
-                        input_data.set_ch2_adc(value.v() as f32);
+                        input.set_ch2_adc(value.v() as f32);
                     }
                     MSpiMaster::AdcCh3(value) => {
-                        input_data.set_ch3_adc(value.v() as f32);
+                        input.set_ch3_adc(value.v() as f32);
                     }
                     _ => (),
                 },
 
                 Msg::MMath(msg) => match msg {
                     MMath::AfterWindow(v) => {
-                        input_data.set_weight_after_window(SharedString::from(format!("{v:.1}")));
+                        input.set_weight_after_window(SharedString::from(format!("{v:.1}")));
                     }
                     MMath::AfterMovingAverage(v) => {
-                        input_data
+                        input
                             .set_weight_after_moving_average(SharedString::from(format!("{v:.1}")));
+                        // input.set_weight_without_tare(v as f32);
                     }
+                },
+
+                Msg::MPlc(msg) => match msg {
+                    MPlc::Run(v) => input.set_auto_run(v),
+                    MPlc::CurrentStep(v) => input.set_current_step(v as i32),
+                    MPlc::AllSteps(v) => input.set_amount_step(v as i32),
+                    MPlc::WeightInTolerance(v) => input.set_weight_in_tolerance(v),
+                    MPlc::WeightDeviation(v) => input.set_weight_deviation(v as f32),
                 },
 
                 Msg::MUartMaster(msg) => match msg {
@@ -116,7 +132,7 @@ pub fn cmp(slint_window: Weak<MainWindow>) -> Component<Config<Msg, MainWindow>,
             }
         },
         fn_output: |w, tx| {
-            let output_data = w.global::<SlintOutput>();
+            let output_data = w.global::<Output>();
 
             let tx_clone = tx.clone();
             output_data.on_zeroing(move || {
@@ -168,8 +184,56 @@ pub fn cmp(slint_window: Weak<MainWindow>) -> Component<Config<Msg, MainWindow>,
             });
 
             let tx_clone = tx.clone();
-            output_data.on_set_length_torque(move |value| {
-                let msg = Msg::MSlint(MSlint::SetLengthTorque(value as f64));
+            output_data.on_start(move || {
+                let msg = Msg::MSlint(MSlint::Start);
+                tx_clone.blocking_send(msg).unwrap();
+            });
+
+            let tx_clone = tx.clone();
+            output_data.on_stop(move || {
+                let msg = Msg::MSlint(MSlint::Stop);
+                tx_clone.blocking_send(msg).unwrap();
+            });
+
+            let tx_clone = tx.clone();
+            output_data.on_next_step(move || {
+                let msg = Msg::MSlint(MSlint::NextStep);
+                tx_clone.blocking_send(msg).unwrap();
+            });
+
+            let tx_clone = tx.clone();
+            output_data.on_recipe_comp0_mass(move |value| {
+                let msg = Msg::MSlint(MSlint::RecipeComp0Mass(value as f64));
+                tx_clone.blocking_send(msg).unwrap();
+            });
+
+            let tx_clone = tx.clone();
+            output_data.on_recipe_comp0_tol(move |value| {
+                let msg = Msg::MSlint(MSlint::RecipeComp0Tol(value as f64));
+                tx_clone.blocking_send(msg).unwrap();
+            });
+
+            let tx_clone = tx.clone();
+            output_data.on_recipe_comp1_mass(move |value| {
+                let msg = Msg::MSlint(MSlint::RecipeComp1Mass(value as f64));
+                tx_clone.blocking_send(msg).unwrap();
+            });
+
+            let tx_clone = tx.clone();
+            output_data.on_recipe_comp1_tol(move |value| {
+                let msg = Msg::MSlint(MSlint::RecipeComp1Tol(value as f64));
+                tx_clone.blocking_send(msg).unwrap();
+            });
+
+            let tx_clone = tx.clone();
+            output_data.on_recipe_comp2_mass(move |value| {
+                let msg = Msg::MSlint(MSlint::RecipeComp2Mass(value as f64));
+                tx_clone.blocking_send(msg).unwrap();
+            });
+
+            let tx_clone = tx.clone();
+            output_data.on_recipe_comp2_tol(move |value| {
+                let msg = Msg::MSlint(MSlint::RecipeComp2Tol(value as f64));
                 tx_clone.blocking_send(msg).unwrap();
             });
         },

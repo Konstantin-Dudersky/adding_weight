@@ -1,3 +1,10 @@
-use rsiot::components::cmp_plc::*;
+mod cmp;
+mod fn_cycle_init;
+mod fn_input;
+mod fn_output;
+mod logic;
+// mod retention;
 
-pub fn new() {}
+use super::messages;
+
+pub use cmp::cmp;

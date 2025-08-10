@@ -1,89 +1,93 @@
 import { Button, LineEdit, Palette } from "std-widgets.slint";
-
+import { LineEditFloatKeyboard } from "./virtual_keyboard/lineedit_float_keyboard.slint";
 import { Header } from "./components.slint";
-import {VirtualKeyboard} from "./virtual_keyboard/virtual_keyboard.slint";
-import { LineEditKeyboard } from "./virtual_keyboard/line_edit_keyboard.slint";
+import { Input, Output } from "./global.slint";
+
+
+component WeightDeviation {
+
+    height: 80px;
+
+    Rectangle {
+        height: root.height;
+        width: root.width;
+        background: Input.weight_in_tolerance ? Colors.darkgreen : Colors.darkred;
+    }
+
+    Text {
+        font-size: 50px;
+        horizontal-alignment: center;
+        text: Input.weight_deviation.to-fixed(0) + " г";
+    }
+}
 
 export component ScreenHome {
-    in property <float> weight_without_tare;
-    in property <float> weight_with_tare;
-    in property <float> tare;
-
-    in property <float> length_torque;
-    in property <float> torque;
-
-    callback set_tare();
-    callback reset_tare();
-    pure callback set_length_torque(float);
 
     VerticalLayout {
-        alignment: LayoutAlignment.start;
+        alignment: LayoutAlignment.space-between;
         spacing: 20px;
         padding: 20px;
         height: parent.height;
 
-        HorizontalLayout {
-            vertical-stretch: 100.0;
-            padding-top: 20px;
-            padding-bottom: 10px;
-
-            Text {
-                horizontal-alignment: center;
-                vertical-alignment: center;
-                text: "Вес: " + weight_without_tare.to-fixed(1) + " г";
-                font-size: 50px;
-            }
-        }
-
         Text {
-            horizontal-alignment: center;
-            vertical-alignment: center;
-            text: "Момент: " + torque.to-fixed(2) + " Н⋅м";
             font-size: 50px;
+            horizontal-alignment: center;
+            text: "Вес: " + Input.weight_without_tare.to-fixed(0) + " г";
         }
 
-        Text {
-            height: 60px;
+        if (Input.auto_run): WeightDeviation { }
+
+        if (Input.auto_run): Text {
+            font-size: 50px;
             horizontal-alignment: center;
-            vertical-alignment: center;
-            text: "Полный вес: " + weight_with_tare.to-fixed(1) + "; тара: " + tare + "; плечо: " + length_torque.to-fixed(3) + " м";
+            text: "Шаг: " + Input.current_step + " / " + Input.amount_step;
         }
 
         HorizontalLayout {
             spacing: 20px;
 
-            Button {
+            if (Input.auto_run): Button {
                 width: 200px;
                 height: 60px;
-                text: "Тарировать";
+                text: "Стоп";
                 clicked => {
-                    set_tare();
+                    Output.stop();
                 }
             }
 
-            Button {
+            if (Input.auto_run && Input.weight_in_tolerance): Button {
+                height: 60px;
+                text: "След. шаг";
+                width: 200px;
+                clicked => {
+                    Output.next_step();
+                }
+            }
+
+            if (!Input.auto_run): Button {
+                height: 60px;
+                text: "Тарировать";
+                width: 200px;
+                clicked => {
+                    Output.set_tare();
+                }
+            }
+
+            if (!Input.auto_run): Button {
                 width: 200px;
                 height: 60px;
                 text: "Сбросить тару";
                 clicked => {
-                    reset_tare();
+                    Output.reset_tare();
                 }
             }
 
-            // Button {
-            //     text: "Keyboard";
-            //     clicked => {
-            //         vk1.show();
-            //     }
-            // }
-
-            LineEditKeyboard {
-                input_value: length_torque;
-                description: "Плечо, в метрах";
-                precision: 3;
-                unit: "м";
-                set_output_value(value) => {
-                    set_length_torque(value)
+            if (!Input.auto_run): Button {
+                width: 200px;
+                height: 60px;
+                text: "Пуск";
+                clicked => {
+                    Output.start();
                 }
             }
         }

@@ -3,12 +3,6 @@ export component IconButton {
     in property <image> icon;
     callback clicked();
 
-
-    Button {
-        height: root.height;
-        width: root.width;
-    }
-
     Image {
         height: 0.8 * root.height;
         width: 0.8 * root.width;
@@ -17,9 +11,19 @@ export component IconButton {
         image-fit: contain;
     }
 
-    TouchArea {
+    Button {
         height: root.height;
         width: root.width;
-        clicked => {clicked()}
+        clicked => {
+            clicked()
+        }
     }
+
+    // TouchArea {
+    //     height: root.height;
+    //     width: root.width;
+    //     clicked => {
+    //         clicked()
+    //     }
+    // }
 }

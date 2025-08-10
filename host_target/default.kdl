@@ -9,13 +9,19 @@ layout {
         }
     }
 
-    tab name="root" cwd="." {
+    tab name="target" cwd="." {
 		pane {
-			name "root"
+			name "host"
 		}
 	}
 
-    tab name="target" cwd="." {
+	tab name="backend" cwd="./service_backend" {
+		pane {
+			name "service_backend"
+		}
+	}
+
+    tab name="ssh" cwd="." {
     	pane {
     		name "target"
     		command "ssh"

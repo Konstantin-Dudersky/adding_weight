@@ -3,7 +3,7 @@
 ```sh
 cross build --target="aarch64-unknown-linux-gnu" --release; scp target/aarch64-unknown-linux-gnu/release/rpi user@target:/home/user/
 
-cross build --target="armv7-unknown-linux-gnueabihf" --release --offline; scp target/armv7-unknown-linux-gnueabihf/release/service_rpi root@target:/root
+cross --offline build --target="armv7-unknown-linux-gnueabihf" --release ; scp target/armv7-unknown-linux-gnueabihf/release/service_rpi root@target:/root
 ```
 
 Запустить influxdb на целевой системе:

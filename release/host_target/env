@@ -1,0 +1,5 @@
+# Название хоста
+HOST_ID = "host_target"
+
+# Если в каком-то сервисе используется Rust
+HOST_RUST_TARGER = "armv7-unknown-linux-gnueabihf"

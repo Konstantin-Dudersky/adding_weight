@@ -1,6 +1,64 @@
+export global Input {
+    in property <float> ch0_adc: 0;
+    in property <float> ch1_adc: 0;
+    in property <float> ch2_adc: 0;
+    in property <float> ch3_adc: 0;
+    in property <float> ch0_coef: 0;
+    in property <float> ch1_coef: 0;
+    in property <float> ch2_coef: 0;
+    in property <float> ch3_coef: 0;
+    in property <float> ch0_weight: 0;
+    in property <float> ch1_weight: 0;
+    in property <float> ch2_weight: 0;
+    in property <float> ch3_weight: 0;
+
+    in property <float> weight_for_calc_coef;
+    in property <float> tare;
+    in property <float> weight_with_tare;
+    in property <float> weight_without_tare;
+    in property <bool> auto_run: false;
+    in property <int> current_step;
+    in property <int> amount_step;
+    in property <float> weight_deviation;
+    in property <bool> weight_in_tolerance: true;
+
+    in property <string> weight_raw;
+    in property <string> weight_after_window;
+    in property <string> weight_after_moving_average;
+
+    in property <float> recipe_comp0_mass;
+    in property <float> recipe_comp0_tol;
+    in property <float> recipe_comp1_mass;
+    in property <float> recipe_comp1_tol;
+    in property <float> recipe_comp2_mass;
+    in property <float> recipe_comp2_tol;
+}
+
+export global Output {
+    pure callback zeroing();
+    pure callback weight_for_calibration(string);
+    pure callback ch0_calibrate();
+    pure callback ch1_calibrate();
+    pure callback ch2_calibrate();
+    pure callback ch3_calibrate();
+    pure callback set_tare();
+    pure callback reset_tare();
+
+    callback start();
+    callback stop();
+    callback next_step();
+
+    pure callback recipe_comp0_mass(float);
+    pure callback recipe_comp0_tol(float);
+    pure callback recipe_comp1_mass(float);
+    pure callback recipe_comp1_tol(float);
+    pure callback recipe_comp2_mass(float);
+    pure callback recipe_comp2_tol(float);
+}
+
 export enum Screens {
     Home,
+    Recipe,
     WeighCalibration,
     Math,
-    TouchCalibration,
 }

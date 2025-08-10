@@ -58,6 +58,36 @@ pub fn cmp() -> Component<Config<Msg, Buffer>, Msg> {
                         buffer.length_torque_saved = *value;
                         buffer
                     }
+                    MSlint::RecipeComp0Mass(v) => {
+                        let mut buffer = buffer.clone();
+                        buffer.recipe_comp0_mass = *v;
+                        buffer
+                    }
+                    MSlint::RecipeComp0Tol(v) => {
+                        let mut buffer = buffer.clone();
+                        buffer.recipe_comp0_tol = *v;
+                        buffer
+                    }
+                    MSlint::RecipeComp1Mass(v) => {
+                        let mut buffer = buffer.clone();
+                        buffer.recipe_comp1_mass = *v;
+                        buffer
+                    }
+                    MSlint::RecipeComp1Tol(v) => {
+                        let mut buffer = buffer.clone();
+                        buffer.recipe_comp1_tol = *v;
+                        buffer
+                    }
+                    MSlint::RecipeComp2Mass(v) => {
+                        let mut buffer = buffer.clone();
+                        buffer.recipe_comp2_mass = *v;
+                        buffer
+                    }
+                    MSlint::RecipeComp2Tol(v) => {
+                        let mut buffer = buffer.clone();
+                        buffer.recipe_comp2_tol = *v;
+                        buffer
+                    }
                     _ => return None,
                 },
                 _ => return None,
@@ -75,7 +105,12 @@ pub fn cmp() -> Component<Config<Msg, Buffer>, Msg> {
                 ch2_coef_saved: buffer.ch2_coef_saved,
                 ch3_coef_saved: buffer.ch3_coef_saved,
                 weight_for_calc_coef_saved: buffer.weight_for_calc_coef_saved,
-                length_torque_saved: buffer.length_torque_saved,
+                recipe_comp0_mass: buffer.recipe_comp0_mass,
+                recipe_comp0_tol: buffer.recipe_comp0_tol,
+                recipe_comp1_mass: buffer.recipe_comp1_mass,
+                recipe_comp1_tol: buffer.recipe_comp1_tol,
+                recipe_comp2_mass: buffer.recipe_comp2_mass,
+                recipe_comp2_tol: buffer.recipe_comp2_tol,
             })]
         },
     };
@@ -95,5 +130,11 @@ pub struct Buffer {
     pub ch3_coef_saved: f64,
     pub weight_for_calc_coef_saved: f64,
     pub length_torque_saved: f64,
+    pub recipe_comp0_mass: f64,
+    pub recipe_comp0_tol: f64,
+    pub recipe_comp1_mass: f64,
+    pub recipe_comp1_tol: f64,
+    pub recipe_comp2_mass: f64,
+    pub recipe_comp2_tol: f64,
 }
 impl BufferBound for Buffer {}

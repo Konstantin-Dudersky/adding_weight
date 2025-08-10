@@ -1,11 +1,11 @@
 [package]
-name = "service_rpi"
+name = "service_backend"
 version = "0.1.0"
 edition = "2024"
 
 [dependencies]
 async-trait = "*"
-rsiot = { path = "../../rsiot", features = [
+rsiot = { path = "../../../rsiot", features = [
     "log_console",
     "log_tokio",
     "cmp_filesystem",
@@ -19,7 +19,7 @@ rsiot = { path = "../../rsiot", features = [
     "serde_postcard",
     "serde_toml",
 ] }
-rsiot-physical-quantities = { path = "../../rsiot-physical-quantities" }
+rsiot-physical-quantities = { path = "../../../rsiot-physical-quantities" }
 tokio = { version = "*", features = ["macros", "rt-multi-thread"] }
 tracing = "*"
 tracing-subscriber = "*"
@@ -32,7 +32,7 @@ slint = { version = "*", default-features = false, features = [
 
 
 # pm_uart_integration = { path = "../../plc-modules/firmware/pm_uart_integration" }
-pm_cnv = { path = "../../plc-modules/firmware/pm_cnv" }
+pm_cnv = { path = "../../../plc-modules/firmware/pm_cnv" }
 
 [build-dependencies]
 slint-build = "*"

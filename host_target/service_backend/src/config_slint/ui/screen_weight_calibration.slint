@@ -1,6 +1,9 @@
 import { StandardTableView, Button, ScrollView, LineEdit } from "std-widgets.slint";
 
+import { LineEditFloatKeyboard } from "./virtual_keyboard/lineedit_float_keyboard.slint";
 import { Header } from "./components.slint";
+import { Input, Output } from "./global.slint";
+
 
 global TableSize {
     out property <length> row_height: 40px;
@@ -218,13 +221,14 @@ export component ScreenWeightCalibration {
                 text: "Калибровочный вес, [г]: ";
             }
 
-            LineEdit {
+            LineEditFloatKeyboard {
+                input_value: Input.weight_for_calc_coef;
+                description: "Калибровочный вес";
+                unit: "г";
+                height: 40px;
                 width: 160px;
-
-                text: weight_for_calc_coef;
-                input-type: InputType.decimal;
-                accepted(text) => {
-                    weight_for_calibration(text)
+                value_changed(v) => {
+                    Output.weight_for_calibration(v);
                 }
             }
         }
